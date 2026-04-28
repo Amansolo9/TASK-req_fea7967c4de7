@@ -13,9 +13,11 @@ if [ ! -f vendor/autoload.php ]; then
   composer install --no-interaction --prefer-dist
 fi
 
-# Ensure storage dirs exist
+# Ensure storage + bootstrap dirs exist (fresh clones won't have them).
 mkdir -p storage/framework/{cache,sessions,views,testing} \
-         storage/logs storage/app/covers storage/app/exports storage/app/backups
+         storage/logs storage/app/covers storage/app/exports storage/app/backups \
+         bootstrap/cache
+chmod -R u+rwX storage bootstrap/cache 2>/dev/null || true
 
 # Wait for MySQL via PDO (alpine mariadb-client TLS-mismatches with MySQL 8 server).
 if [ -n "${DB_HOST:-}" ]; then
