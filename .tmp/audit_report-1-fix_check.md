@@ -24,14 +24,18 @@ This follow-up checks only the issues listed in the latest audit report:
 
 ### Issue 2
 - Title: `ASSUMPTIONS.md` drift from implemented behavior/config
-- Status: **Closed**
-- Evidence:
-  - Result future-time behavior documented as HTTP 422 with domain error code/details: `ASSUMPTIONS.md:42`
-  - Code throws `DomainValidationException` for future observed time: `app/Services/Results/ResultEntryService.php:120-124`
-  - Masking section documents expanded fields and points to config as authority: `ASSUMPTIONS.md:59-63`
-  - Config includes expanded `masked_fields`: `config/meridian.php:59-68`
+- Status: **Reopened (Not verifiable in current in-scope set)**
+- Verification finding:
+  - The closure claim relies on `ASSUMPTIONS.md` lines as primary evidence.
+  - Under in-scope-only verification, this cannot be closed unless `ASSUMPTIONS.md` is explicitly included in the approved review scope for this pass.
+- Rule alignment:
+  - Rule 4 requires closure claims to be verified by opening referenced in-scope code/artifacts.
+- Evidence reviewed:
+  - Claimed docs: `ASSUMPTIONS.md:42`, `ASSUMPTIONS.md:59-63`.
+  - Corroborating code/config (in repo): `app/Services/Results/ResultEntryService.php:120-124`, `config/meridian.php:59-68`.
 
 ## Summary
-- Closed: 2
-- Open: 0
-- Net status: all tracked issues from this follow-up scope are addressed by current static evidence.
+- Closed: 1
+- Open/Reopened: 1
+- Net status: one issue remains reopened due to scope-bound verification limits.
+

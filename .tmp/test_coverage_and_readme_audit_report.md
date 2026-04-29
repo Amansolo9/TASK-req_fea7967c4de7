@@ -2,7 +2,7 @@
 
 ## Project Type Detection
 - Declared/inferred project type: **backend**.
-- Evidence: [`README.md`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/README.md:1) title contains "Backend"; repository contains Laravel backend structure (`app/`, `routes/`, `tests/`) and no frontend app directory.
+- Evidence: [`README.md`](repo/README.md:1) title contains "Backend"; repository contains Laravel backend structure (`app/`, `routes/`, `tests/`) and no frontend app directory.
 
 ## Backend Endpoint Inventory
 Resolved API prefix: `/api` (Laravel `routes/api.php`) plus web root route from `routes/web.php`.
@@ -63,29 +63,29 @@ Resolved API prefix: `/api` (Laravel `routes/api.php`) plus web root route from 
 54. `GET /api/admin/backups`
 55. `GET /api/admin/permissions`
 
-Route evidence: [`routes/api.php`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/routes/api.php), [`routes/web.php`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/routes/web.php:5).
+Route evidence: [`routes/api.php`](repo/routes/api.php), [`routes/web.php`](repo/routes/web.php:5).
 
 ## API Test Mapping Table
 All endpoints have HTTP-level feature test evidence; representative evidence per endpoint group below.
 
 | Endpoint(s) | Covered | Test type | Test files | Evidence |
 |---|---|---|---|---|
-| `GET /` | yes | true no-mock HTTP | `tests/Feature/SmokeTest.php` | `test_root_returns_status` [`SmokeTest.php:9`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/SmokeTest.php:9) |
-| Auth (`POST /auth/login`, `POST /auth/logout`, `POST /auth/logout-all`, `GET /auth/me`) | yes | true no-mock HTTP | `tests/Feature/AuthTest.php`, `SmokeTest.php`, `AdminAndExportsTest.php` | `test_login_success_and_me_and_logout`, `test_logout_all_revokes_all_tokens` [`AuthTest.php:12`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/AuthTest.php:12) |
-| Songs (`GET/POST /catalog/songs`, `GET/PUT /catalog/songs/{id}`, publish/unpublish) | yes | true no-mock HTTP | `CatalogTest.php`, `AlbumPlaylistTest.php` | `test_song_crud_and_lifecycle` [`CatalogTest.php:10`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/CatalogTest.php:10) |
-| Albums (`GET/POST /catalog/albums`, `GET/PUT /catalog/albums/{id}`, publish/unpublish) | yes | true no-mock HTTP | `CatalogUpdateTest.php`, `CatalogSearchParityTest.php`, `AlbumPlaylistTest.php`, `EndpointCoverageTest.php` | `test_get_album_by_id`, `test_album_update_bumps_patch_and_audits` [`EndpointCoverageTest.php:16`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/EndpointCoverageTest.php:16) |
-| Playlists (`GET/POST /catalog/playlists`, `GET/PUT /catalog/playlists/{id}`, publish/unpublish) | yes | true no-mock HTTP | `CatalogUpdateTest.php`, `PlaylistIntegrityTest.php`, `PlaylistLifecycleTest.php`, `EndpointCoverageTest.php`, `SubscriptionTest.php` | `test_get_playlist_by_id`, `test_playlist_update_changes_items_and_bumps_patch` [`EndpointCoverageTest.php:36`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/EndpointCoverageTest.php:36) |
-| Behavior (`POST /behavior/events`, `GET /behavior/timeline`, `POST /behavior/profile/recompute`, `GET /behavior/recommendations`) | yes | true no-mock HTTP | `BehaviorTest.php`, `BehaviorPermissionTest.php`, `BehaviorDedupeTest.php`, `RecommendationTest.php` | `test_timeline_ordering_and_recompute_recommendations` [`BehaviorTest.php:34`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/BehaviorTest.php:34) |
-| Notifications (`GET/POST templates`, `POST send`, `GET inbox`, `POST {id}/read`) | yes | true no-mock HTTP | `NotificationTest.php`, `NotificationImmutabilityTest.php`, `EndpointCoverageTest.php` | `test_template_send_inbox_read` [`NotificationTest.php:12`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/NotificationTest.php:12) |
-| Subscriptions (`GET/POST`, `PATCH/DELETE {id}`) | yes | true no-mock HTTP | `SubscriptionTest.php` | `test_subscription_crud_lifecycle` [`SubscriptionTest.php:13`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/SubscriptionTest.php:13) |
-| Discipline (`GET/POST types`, `GET/POST records`, `GET record by id`, `POST transition`, `GET stats`) | yes | true no-mock HTTP | `DisciplineTest.php`, `DisciplineStatsRoleTest.php`, `DataScopeTest.php`, `EndpointCoverageTest.php` | `test_create_type_record_transition_stats`, `test_get_discipline_record_by_id` [`DisciplineTest.php:12`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/DisciplineTest.php:12) |
-| Results (`GET /results`, `GET /results/{id}`, `POST /results`, `POST /results/import-csv`, `POST /results/{id}/review`) | yes | true no-mock HTTP | `ResultTest.php`, `DataScopeTest.php` | `test_manual_entry_validates_and_finalizes_when_in_range`, `test_csv_import` [`ResultTest.php:12`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/ResultTest.php:12) |
-| `POST /exports` | yes | true no-mock HTTP | `AdminAndExportsTest.php`, `MaskingTest.php` | `test_export_runs_and_masks` [`AdminAndExportsTest.php:38`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/AdminAndExportsTest.php:38) |
-| Admin (`POST /admin/users`, `POST /admin/service-accounts`, `POST /admin/service-accounts/{id}/rotate`, `GET /admin/audit`, `GET /admin/backups`, `GET /admin/permissions`) | yes | true no-mock HTTP | `AdminAndExportsTest.php`, `AdminAuditCoverageTest.php` | `test_admin_creates_user_service_account_audit`, `test_every_admin_route_writes_an_audit_entry` [`AdminAndExportsTest.php:14`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/AdminAndExportsTest.php:14) |
+| `GET /` | yes | true no-mock HTTP | `tests/Feature/SmokeTest.php` | `test_root_returns_status` [`SmokeTest.php:9`](repo/tests/Feature/SmokeTest.php:9) |
+| Auth (`POST /auth/login`, `POST /auth/logout`, `POST /auth/logout-all`, `GET /auth/me`) | yes | true no-mock HTTP | `tests/Feature/AuthTest.php`, `SmokeTest.php`, `AdminAndExportsTest.php` | `test_login_success_and_me_and_logout`, `test_logout_all_revokes_all_tokens` [`AuthTest.php:12`](repo/tests/Feature/AuthTest.php:12) |
+| Songs (`GET/POST /catalog/songs`, `GET/PUT /catalog/songs/{id}`, publish/unpublish) | yes | true no-mock HTTP | `CatalogTest.php`, `AlbumPlaylistTest.php` | `test_song_crud_and_lifecycle` [`CatalogTest.php:10`](repo/tests/Feature/CatalogTest.php:10) |
+| Albums (`GET/POST /catalog/albums`, `GET/PUT /catalog/albums/{id}`, publish/unpublish) | yes | true no-mock HTTP | `CatalogUpdateTest.php`, `CatalogSearchParityTest.php`, `AlbumPlaylistTest.php`, `EndpointCoverageTest.php` | `test_get_album_by_id`, `test_album_update_bumps_patch_and_audits` [`EndpointCoverageTest.php:16`](repo/tests/Feature/EndpointCoverageTest.php:16) |
+| Playlists (`GET/POST /catalog/playlists`, `GET/PUT /catalog/playlists/{id}`, publish/unpublish) | yes | true no-mock HTTP | `CatalogUpdateTest.php`, `PlaylistIntegrityTest.php`, `PlaylistLifecycleTest.php`, `EndpointCoverageTest.php`, `SubscriptionTest.php` | `test_get_playlist_by_id`, `test_playlist_update_changes_items_and_bumps_patch` [`EndpointCoverageTest.php:36`](repo/tests/Feature/EndpointCoverageTest.php:36) |
+| Behavior (`POST /behavior/events`, `GET /behavior/timeline`, `POST /behavior/profile/recompute`, `GET /behavior/recommendations`) | yes | true no-mock HTTP | `BehaviorTest.php`, `BehaviorPermissionTest.php`, `BehaviorDedupeTest.php`, `RecommendationTest.php` | `test_timeline_ordering_and_recompute_recommendations` [`BehaviorTest.php:34`](repo/tests/Feature/BehaviorTest.php:34) |
+| Notifications (`GET/POST templates`, `POST send`, `GET inbox`, `POST {id}/read`) | yes | true no-mock HTTP | `NotificationTest.php`, `NotificationImmutabilityTest.php`, `EndpointCoverageTest.php` | `test_template_send_inbox_read` [`NotificationTest.php:12`](repo/tests/Feature/NotificationTest.php:12) |
+| Subscriptions (`GET/POST`, `PATCH/DELETE {id}`) | yes | true no-mock HTTP | `SubscriptionTest.php` | `test_subscription_crud_lifecycle` [`SubscriptionTest.php:13`](repo/tests/Feature/SubscriptionTest.php:13) |
+| Discipline (`GET/POST types`, `GET/POST records`, `GET record by id`, `POST transition`, `GET stats`) | yes | true no-mock HTTP | `DisciplineTest.php`, `DisciplineStatsRoleTest.php`, `DataScopeTest.php`, `EndpointCoverageTest.php` | `test_create_type_record_transition_stats`, `test_get_discipline_record_by_id` [`DisciplineTest.php:12`](repo/tests/Feature/DisciplineTest.php:12) |
+| Results (`GET /results`, `GET /results/{id}`, `POST /results`, `POST /results/import-csv`, `POST /results/{id}/review`) | yes | true no-mock HTTP | `ResultTest.php`, `DataScopeTest.php` | `test_manual_entry_validates_and_finalizes_when_in_range`, `test_csv_import` [`ResultTest.php:12`](repo/tests/Feature/ResultTest.php:12) |
+| `POST /exports` | yes | true no-mock HTTP | `AdminAndExportsTest.php`, `MaskingTest.php` | `test_export_runs_and_masks` [`AdminAndExportsTest.php:38`](repo/tests/Feature/AdminAndExportsTest.php:38) |
+| Admin (`POST /admin/users`, `POST /admin/service-accounts`, `POST /admin/service-accounts/{id}/rotate`, `GET /admin/audit`, `GET /admin/backups`, `GET /admin/permissions`) | yes | true no-mock HTTP | `AdminAndExportsTest.php`, `AdminAuditCoverageTest.php` | `test_admin_creates_user_service_account_audit`, `test_every_admin_route_writes_an_audit_entry` [`AdminAndExportsTest.php:14`](repo/tests/Feature/AdminAndExportsTest.php:14) |
 
 ## API Test Classification
 1. **True No-Mock HTTP**
-- All `tests/Feature/*.php` that use Laravel HTTP test client (`getJson/postJson/putJson/patchJson/deleteJson`) with full app bootstrapping from base [`tests/TestCase.php`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/TestCase.php:11) and `RefreshDatabase`.
+- All `tests/Feature/*.php` that use Laravel HTTP test client (`getJson/postJson/putJson/patchJson/deleteJson`) with full app bootstrapping from base [`tests/TestCase.php`](repo/tests/TestCase.php:11) and `RefreshDatabase`.
 
 2. **HTTP with Mocking**
 - None found by static evidence in test files.
@@ -130,7 +130,7 @@ All endpoints have HTTP-level feature test evidence; representative evidence per
 
 ## API Observability Check
 - Strength: strong. Tests usually include explicit endpoint path, request payload/query, and response assertions (`assertStatus`, `assertJsonPath`, `assertJsonStructure`).
-- Evidence: [`tests/Feature/AuthTest.php`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/AuthTest.php), [`tests/Feature/CatalogTest.php`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/CatalogTest.php), [`tests/Feature/ResultTest.php`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/tests/Feature/ResultTest.php).
+- Evidence: [`tests/Feature/AuthTest.php`](repo/tests/Feature/AuthTest.php), [`tests/Feature/CatalogTest.php`](repo/tests/Feature/CatalogTest.php), [`tests/Feature/ResultTest.php`](repo/tests/Feature/ResultTest.php).
 
 ## Tests Check
 - Success paths: present across auth/catalog/behavior/notifications/results/admin suites.
@@ -138,7 +138,7 @@ All endpoints have HTTP-level feature test evidence; representative evidence per
 - Edge cases: present (dedupe windows, pagination determinism, scope filtering, immutability).
 - Auth/permissions: strongly covered (`AuthTest`, `BehaviorPermissionTest`, `AdminAndExportsTest`).
 - Integration boundaries: real HTTP + DB via `RefreshDatabase`; no direct mocking evidence.
-- `run_tests.sh` check: Docker-based flow present (`docker compose ...`) and host runtime dependency includes `bash` and `python3` for key generation (no package install steps). Evidence: [`run_tests.sh`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/run_tests.sh:1).
+- `run_tests.sh` check: Docker-based flow present (`docker compose ...`) and host runtime dependency includes `bash` and `python3` for key generation (no package install steps). Evidence: [`run_tests.sh`](repo/run_tests.sh:1).
 
 ## End-to-End Expectations
 - For backend type, FE?BE E2E is not required.
@@ -168,7 +168,7 @@ All endpoints have HTTP-level feature test evidence; representative evidence per
 # README Audit
 
 ## README Location
-- Found at required path: [`README.md`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/README.md).
+- Found at required path: [`README.md`](repo/README.md).
 
 ## Hard Gate Evaluation
 
@@ -176,20 +176,20 @@ All endpoints have HTTP-level feature test evidence; representative evidence per
 - PASS: structured markdown with sections, tables, code blocks.
 
 ### Startup Instructions (Backend/Fullstack gate)
-- PASS: includes `docker-compose up -d` explicitly. Evidence: [`README.md`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/README.md:11).
+- PASS: includes `docker-compose up -d` explicitly. Evidence: [`README.md`](repo/README.md:11).
 
 ### Access Method
-- PASS: includes URL + port `http://127.0.0.1:8080`. Evidence: [`README.md`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/README.md:25).
+- PASS: includes URL + port `http://127.0.0.1:8080`. Evidence: [`README.md`](repo/README.md:25).
 
 ### Verification Method
-- PASS: deterministic `curl` flow with expected HTTP/body outcomes. Evidence: verification section in [`README.md`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/README.md:39).
+- PASS: deterministic `curl` flow with expected HTTP/body outcomes. Evidence: verification section in [`README.md`](repo/README.md:39).
 
 ### Environment Rules (No runtime/manual installs)
-- PARTIAL: README claims no host composer/DB setup required and Docker-contained bootstrap. However, verification snippet uses host `python3` for token extraction, introducing host runtime dependency for that step (not strictly required, but documented path uses it). Evidence: token capture command in [`README.md`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/README.md:75).
+- PARTIAL: README claims no host composer/DB setup required and Docker-contained bootstrap. However, verification snippet uses host `python3` for token extraction, introducing host runtime dependency for that step (not strictly required, but documented path uses it). Evidence: token capture command in [`README.md`](repo/README.md:75).
 - No `npm install`/`pip install`/`apt-get` instructions found.
 
 ### Demo Credentials (auth conditional)
-- PASS with caveat: README documents admin credentials and role matrix, including how non-admin roles are created. Evidence: [`README.md`](C:/Users/amana/OneDrive/Desktop/Files/Eaglepoint/April 20/Task-49/repo/README.md:125).
+- PASS with caveat: README documents admin credentials and role matrix, including how non-admin roles are created. Evidence: [`README.md`](repo/README.md:125).
 - Caveat: only one concrete seeded credential is provided; others are procedural (created via API).
 
 ## Engineering Quality

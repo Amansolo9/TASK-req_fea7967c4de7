@@ -1,7 +1,7 @@
 # Follow-up Verification Report
 
 ## Scope
-- Baseline: latest audit file `./.tmp/architecture-audit-updated.md`
+- Baseline: latest audit file `./.tmp/audit_report-2.md`
 - Verification mode: static-only (no runtime execution, no tests run)
 - Change policy: read-only inspection; no code modifications performed
 
@@ -10,7 +10,7 @@
 ### Issue 1
 - Severity: Medium
 - Title: Discipline statistics endpoint omits role dimension required by prompt
-- Baseline evidence: `.tmp/architecture-audit-updated.md:75`, `.tmp/architecture-audit-updated.md:77`
+- Baseline evidence: `./.tmp/audit_report-2.md:75`, `./.tmp/audit_report-2.md:77`
 
 ## Verification Result
 
